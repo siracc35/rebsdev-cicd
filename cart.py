@@ -15,7 +15,7 @@ class ShoppingCart:
         if price < 0:
             raise ValueError("Price cannot be negative.")
         if name in self._items:
-            self._items[name]["quantity"] = quantity
+            self._items[name]["quantity"] += quantity
         else:
             self._items[name] = {"price": price, "quantity": quantity}
 
@@ -29,7 +29,7 @@ class ShoppingCart:
             raise ValueError(f"'{code}' is not a valid discount code.")
         discount = self.DISCOUNT_CODES[code]
         subtotal = self._subtotal()
-        if subtotal > discount["min_order"]:
+        if subtotal >= discount["min_order"]:
             self._discount = discount
         else:
             raise ValueError(
@@ -42,7 +42,7 @@ class ShoppingCart:
         if self._discount is None:
             return round(subtotal, 2)
         if self._discount["type"] == "percent":
-            discount_amount = subtotal * (self._discount["value"] // 100)
+            discount_amount = subtotal * (self._discount["value"] / 100)
             return round(max(0.0, subtotal - discount_amount), 2)
         else:
             return round(max(0.0, subtotal - self._discount["value"]), 2)
@@ -51,7 +51,7 @@ class ShoppingCart:
         self._items = {}
 
     def get_item_count(self) -> int:
-        raise NotImplementedError("get_item_count() is not implemented yet.")
+        return sum(item["quantity"] for item in self._items.values())
 
     def _subtotal(self) -> float:
         return sum(
