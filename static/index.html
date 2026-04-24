@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rebs Dev – ShoppingCart CI/CD</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      background: #1a1d27;
+      border: 1px solid #2d3148;
+      border-radius: 16px;
+      max-width: 700px;
+      width: 100%;
+      padding: 2.5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .badge {
+      display: inline-block;
+      background: #22c55e20;
+      color: #22c55e;
+      border: 1px solid #22c55e40;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .subtitle { color: #94a3b8; font-size: 0.95rem; margin-bottom: 2rem; }
+    .section-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #64748b;
+      margin-bottom: 0.75rem;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .team-member {
+      background: #12151f;
+      border: 1px solid #2d3148;
+      border-radius: 8px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.9rem;
+    }
+    .fn-list { list-style: none; margin-bottom: 2rem; }
+    .fn-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #1e2235;
+      font-size: 0.9rem;
+    }
+    .fn-list li:last-child { border-bottom: none; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #6366f1; flex-shrink: 0; }
+    .cd-note {
+      background: #6366f110;
+      border: 1px solid #6366f130;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      font-size: 0.85rem;
+      color: #a5b4fc;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">✓ Deployed via CD</div>
+    <h1>ShoppingCart</h1>
+    <p class="subtitle">Team Rebs Dev &nbsp;·&nbsp; COMP 3304 Software Engineering Fundamentals</p>
+
+    <p class="section-title">Team Members</p>
+    <div class="team-grid">
+      <div class="team-member">Emre Turan</div>
+      <div class="team-member">Sirac Ketenoğlu</div>
+      <div class="team-member">Barış Küçükkaya</div>
+      <div class="team-member">Reis Yıldız</div>
+    </div>
+
+    <p class="section-title">Functions Covered by Test Suite</p>
+    <ul class="fn-list">
+      <li><span class="dot"></span><code>add_item()</code> — add items, handle duplicates, validate inputs</li>
+      <li><span class="dot"></span><code>remove_item()</code> — remove existing item, raise on missing</li>
+      <li><span class="dot"></span><code>apply_discount()</code> — validate code, enforce minimum order thresholds</li>
+      <li><span class="dot"></span><code>get_total()</code> — compute total with percent / fixed discounts</li>
+      <li><span class="dot"></span><code>clear()</code> — reset items and discount state</li>
+      <li><span class="dot"></span><code>get_item_count()</code> — sum of all item quantities</li>
+      <li><span class="dot"></span><code>_subtotal()</code> — internal cumulative price calculation</li>
+    </ul>
+
+    <div class="cd-note">
+      🔒 This page was deployed automatically via Continuous Deployment — every successful merge to <code>main</code> triggers a Render deploy, with no manual steps.
+    </div>
+  </div>
+</body>
+</html>
