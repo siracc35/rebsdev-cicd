@@ -1,6 +1,7 @@
 import unittest
 from cart import ShoppingCart
 
+
 class TestCart(unittest.TestCase):
     def setUp(self):
         self.obj = ShoppingCart()
@@ -112,6 +113,7 @@ class TestCart(unittest.TestCase):
         self.obj.add_item("Item19", 5.0, 4)
         subtotal = self.obj._subtotal()
         self.assertEqual(subtotal, 40.0)
+
 
 if __name__ == '__main__':
     unittest.main()
